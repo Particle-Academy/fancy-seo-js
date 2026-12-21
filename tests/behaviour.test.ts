@@ -148,8 +148,12 @@ describe("hostile text", () => {
   }
 });
 
-/** Each is a case where the PHP package prints something broken. */
-describe("different from PHP on purpose", () => {
+/**
+ * Each was a case where the PHP package printed something broken. fancy-seo
+ * fixed them after 0.7.0 and now answers the same; these stay as the port's own
+ * pins, since the reference fixture has no hostile row for most of them.
+ */
+describe("broken in PHP 0.7.0, now the same in both", () => {
   it("escapes every sitemap member, not only the URL", () => {
     const xml = sitemapXml([{ loc: "/", priority: "<p>", changefreq: "a&b", lastmod: "</lastmod><loc>x" }]);
     expect(xml).toContain("<lastmod>&lt;/lastmod&gt;&lt;loc&gt;x</lastmod>");

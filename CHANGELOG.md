@@ -10,6 +10,15 @@ upgrading.
 
 ## [Unreleased]
 
+### Changed
+
+- Tests: `tests/fixtures/php-reference.json` is regenerated from fancy-seo after
+  its post-0.7.0 fixes, which now escape `"` in the JUnit report and link to
+  `/llms.txt` only when something serves it. The JUnit comparison drops its
+  `&quot;` allowance, and the reference builder sets PHP's new `llms_link` from a
+  row's `llmsTxt`. `CONTRIBUTING.md` lists the four behaviours the two packages
+  now share. No change to this package's code or output; nothing to do.
+
 ## [0.1.0] - 2026-12-21
 
 First release: the TypeScript mirror of the PHP `particle-academy/fancy-seo` 0.7.0,

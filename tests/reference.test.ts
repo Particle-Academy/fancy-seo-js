@@ -188,7 +188,7 @@ describe("validate", () => {
     // PHP leaves `"` as it is inside the attributes, which is not XML. Apart from
     // that one character the documents are equal.
     const junit = junitReport(report.findings);
-    expect(junit.replaceAll("&quot;", '"')).toBe(row.junit);
+    expect(junit).toBe(row.junit);
     for (const [, name] of junit.matchAll(/<testcase name="(.*?)"><(?:failure|warning) message="/g)) {
       expect(name).not.toContain('"');
     }

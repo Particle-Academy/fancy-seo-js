@@ -38,7 +38,9 @@ php scripts/build-php-reference.php ../fancy-seo
 **Never edit the fixture, and never copy an expected value from this port's
 output.** When PHP changes: regenerate, see the tests fail, then change the port.
 No PHP runs in CI here, so nothing reports that the fixture is behind; its
-`source.version` says which release it came from.
+`source.version` says which release it came from. It reads the newest RELEASED
+heading of fancy-seo's `CHANGELOG.md`, so a fixture built from unreleased
+commits still says the last release (now: 0.7.0 plus the fixes after it).
 
 ## Invariants a change must keep
 
@@ -60,19 +62,25 @@ No PHP runs in CI here, so nothing reports that the fixture is behind; its
 
 `tests/behaviour.test.ts` pins each of these.
 
-- `lastmod`, `changefreq` and `priority` are escaped in the sitemap. PHP prints
-  them as given.
-- `"` is escaped in the JUnit report's attributes. PHP leaves it, which is not
-  well-formed XML.
-- A JSON-LD node with no JSON form prints nothing. PHP prints an empty script.
-- `/.md` is the front page's Markdown. PHP answers it with a 500.
-- One JSON-LD node may be given without a list. PHP spreads its members into
-  separate scripts.
 - `disallow` starts empty. PHP starts with `/admin`, `/login` and `/logout`.
 - `/llms.txt` is linked only with `llmsTxt: true`, because this package does not
-  serve the file. PHP links to it by default.
+  serve the file. PHP links to it when a route serves it (its own, once
+  `FancySeo::llms()` has a builder, or the host's), or when `llms_link` is true.
+  The reference builder sets `llms_link` from a row's `llmsTxt`, so the two print
+  the same link.
 - `handle()` leaves `/sitemap.xml` alone until a provider is registered. PHP serves
   an empty sitemap.
+- One JSON-LD node may be given without a list, in both. Here any value that is
+  not an array is one node; PHP reads an associative array as one node only when
+  it has a JSON-LD `@` key (`@type`, `@context`, ...), and as a keyed list of
+  nodes otherwise, since a PHP array is both.
+
+These differed in fancy-seo 0.7.0 and are the same in both since its unreleased
+fixes (commits after `cd94934`): `lastmod`, `changefreq` and `priority` are
+escaped in the sitemap; `"` is escaped in the JUnit report's attributes; a
+JSON-LD node with no JSON form prints nothing; `/.md` is the front page's
+Markdown. The JUnit report is now compared byte for byte, with no `&quot;`
+allowance.
 
 A number in a JSON-LD node is printed as JavaScript prints it, so `1e25` is `1e+25`
 here and `1.0e+25` in PHP: the same number, not the same bytes.

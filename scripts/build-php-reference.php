@@ -178,7 +178,7 @@ $heads = [];
 $head = function (string $name, array $case) use (&$heads, $make, $partial, $request): void {
     $case += ['options' => [], 'target' => '/page'];
     $seo = $make($case['options']);
-    config()->set('fancy-seo.routes.llms', isset($case['llmsTxt']));
+    config()->set('fancy-seo.llms_link', isset($case['llmsTxt']));
     if (isset($case['defaults'])) {
         $seo->defaults($partial($case['defaults']));
     }
