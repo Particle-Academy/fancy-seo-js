@@ -1,0 +1,73 @@
+{
+    "name": "@particle-academy/fancy-seo",
+    "version": "0.1.0",
+    "description": "Server-rendered SEO for any Node or edge app: head tags, JSON-LD, a leak-guarded sitemap and Markdown mirrors of pages, on plain strings and the Fetch API. The TypeScript mirror of the PHP particle-academy/fancy-seo. Zero runtime dependencies.",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Particle-Academy/fancy-seo-js.git"
+    },
+    "homepage": "https://github.com/Particle-Academy/fancy-seo-js#readme",
+    "bugs": "https://github.com/Particle-Academy/fancy-seo-js/issues",
+    "type": "module",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            },
+            "require": {
+                "types": "./dist/index.d.cts",
+                "default": "./dist/index.cjs"
+            }
+        }
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "CHANGELOG.md",
+        "AGENTS.md"
+    ],
+    "sideEffects": false,
+    "scripts": {
+        "build": "tsup",
+        "dev": "tsup --watch",
+        "lint": "tsc --noEmit",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "clean": "rm -rf dist",
+        "prepublishOnly": "tsup"
+    },
+    "keywords": [
+        "seo",
+        "meta-tags",
+        "open-graph",
+        "json-ld",
+        "structured-data",
+        "sitemap",
+        "markdown",
+        "ssr",
+        "fetch",
+        "fancy",
+        "particle-academy"
+    ],
+    "devDependencies": {
+        "@types/node": "^22",
+        "tsup": "^8.5.0",
+        "typescript": "^5.8.0",
+        "vitest": "^4.1.12"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "license": "MIT",
+    "overrides": {
+        "esbuild": "^0.28.1",
+        "source-map-js": "^1.2.2"
+    }
+}
