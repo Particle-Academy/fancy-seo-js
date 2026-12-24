@@ -17,8 +17,9 @@ npm install @particle-academy/fancy-seo
 ## Find it on the Fancy MCP server
 
 The catalog server is `https://ui.particle.academy/mcp` (streamable HTTP, no API
-key; MCP id `fancy-ui`). This package is not listed there yet; it appears once it
-is published. Look for it later with `search-backend-packages` (stack `node`).
+key; MCP id `fancy-ui`). This package is the registry entry `fancy-seo-js`. Find it with
+`search-backend-packages` (stack `node`), and get the exact command with
+`install-instructions`.
 Its PHP twin and `@particle-academy/fancy-x-files` are listed.
 
 ## API essentials

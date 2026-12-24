@@ -12,6 +12,9 @@ upgrading.
 
 ### Changed
 
+- **Docs:** the README and `AGENTS.md` say this package is on the Fancy MCP catalog
+  server, which it now is, and no longer say it is missing from npm. No code
+  changed; nothing to do.
 - Tests: `tests/fixtures/php-reference.json` is regenerated from fancy-seo after
   its post-0.7.0 fixes, which now escape `"` in the JUnit report and link to
   `/llms.txt` only when something serves it. The JUnit comparison drops its
